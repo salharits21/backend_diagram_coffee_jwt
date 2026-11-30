@@ -21,9 +21,9 @@ class TransactionExportController extends Controller
             ->where('orders.status', 'completed')
             ->whereNull('menu_items.deleted_at') // Menangani soft deletes pada menuItem
             ->select([
-                DB::raw("DATE_FORMAT(orders.created_at, '%Y-%m-%d') as transaction_date"), 
+                DB::raw("TO_CHAR(orders.created_at, 'YYYY-MM-DD') as transaction_date"), 
                 'orders.order_number as transaction_id',
-                DB::raw("COALESCE(CAST(orders.user_id AS CHAR), 'guest') as customer_id"),
+                DB::raw("COALESCE(CAST(orders.user_id AS TEXT), 'guest') as customer_id"),
                 'order_items.menu_item_id as menu_id',
                 'menu_items.name as menu_name',
                 DB::raw("COALESCE(categories.name, 'Uncategorized') as category"),
